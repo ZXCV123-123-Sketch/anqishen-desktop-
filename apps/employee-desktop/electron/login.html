@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>安企神软件</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;color:#1c2b3a;background:linear-gradient(135deg,#f3f8ff,#e2eefb 46%,#d2e5fa);overflow:hidden;user-select:none}
+.shell{display:flex;height:100%}
+.hero{flex:1 1 54%;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:34px 40px}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(120,170,235,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,235,.15) 1px,transparent 1px);background-size:44px 44px}
+.brand{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.brand .logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(160deg,#57a3ff,#2f7ef2);display:grid;place-items:center;box-shadow:0 8px 18px rgba(47,126,242,.35)}
+.brand strong{display:block;font-size:19px}
+.brand small{display:block;margin-top:2px;font-size:12px;color:#7b8ea3}
+.art{position:relative;z-index:1;flex:1;display:grid;place-items:center}
+.art svg{width:360px;max-width:80%;height:auto;filter:drop-shadow(0 24px 36px rgba(58,122,220,.26))}
+.foot{position:relative;z-index:1;display:flex;align-items:center;gap:8px;font-size:12px;color:#6d84a0}
+.foot i{width:8px;height:8px;border-radius:50%;background:#39b46a}
+
+.panel{flex:1 1 46%;display:grid;place-items:center;padding:26px 42px 26px 8px}
+.card{width:100%;max-width:410px;background:#fff;border-radius:18px;padding:40px 40px 0;box-shadow:0 24px 60px rgba(44,94,168,.18)}
+.card h1{margin:0;font-size:25px;letter-spacing:2px}
+.card .sub{margin:8px 0 24px;font-size:13px;color:#7b8ea3}
+.field{display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;margin-bottom:13px;border:1px solid #dde7f2;border-radius:10px;background:#fbfdff;transition:border-color .15s,box-shadow .15s}
+.field:focus-within{border-color:#2f7ef2;box-shadow:0 0 0 4px rgba(47,126,242,.12);background:#fff}
+.field .ic{display:grid;place-items:center;color:#9db2c8;flex:none}
+.field .ic svg{width:18px;height:18px}
+.field input{flex:1;min-width:0;height:100%;border:0;outline:none;background:transparent;font-size:14px;color:#1c2b3a}
+.field input::placeholder{color:#a9bccf}
+.eye{border:0;background:none;padding:4px;color:#9db2c8;cursor:pointer;display:grid;place-items:center}
+.eye:hover{color:#2f7ef2}
+.row{display:flex;align-items:center;margin:2px 0 16px}
+.remember{display:flex;align-items:center;gap:8px;font-size:13px;color:#5c7188;cursor:pointer}
+.remember input{display:none}
+.remember .box{width:16px;height:16px;border-radius:5px;border:1.5px solid #c3d2e2;display:grid;place-items:center;color:#fff;transition:all .15s}
+.remember input:checked+.box{background:#2f7ef2;border-color:#2f7ef2}
+.remember .box svg{width:11px;height:11px;opacity:0}
+.remember input:checked+.box svg{opacity:1}
+.submit{width:100%;height:48px;border:0;border-radius:10px;background:linear-gradient(180deg,#3d8cf6,#2f7ef2);color:#fff;font-size:16px;letter-spacing:6px;text-indent:6px;cursor:pointer;box-shadow:0 10px 22px rgba(47,126,242,.32)}
+.submit:hover{filter:brightness(1.05)}
+.submit:disabled{filter:grayscale(.35);cursor:default;box-shadow:none}
+.msg{min-height:20px;margin:12px 0 0;font-size:12.5px;line-height:1.5;color:#7b8ea3}
+.msg.error{color:#d9534f}
+.msg.ok{color:#2e9e5b}
+.captcha{margin-bottom:13px}
+.captcha .head{display:flex;align-items:center;gap:10px;margin-bottom:9px;font-size:13px;color:#5c7188}
+.captcha .q{font-weight:700;color:#1f6ae0;letter-spacing:1px}
+.captcha .rf{margin-left:auto;border:0;background:none;color:#2f7ef2;font-size:12.5px;cursor:pointer}
+.hide{display:none!important}
+.card .bot{margin:16px -40px 0;padding:13px 40px 15px;border-top:1px solid #eef3f9;border-radius:0 0 18px 18px;background:#fafcff;font-size:12px;color:#93a7bb;text-align:center}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="hero">
+    <div class="brand">
+      <span class="logo"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2.6 20 5.6v6.1c0 5-3.4 8.4-8 9.9-4.6-1.5-8-4.9-8-9.9V5.6l8-3Z" fill="#fff"/><path d="M8.6 11.8 11 14.2l4.6-4.6" stroke="#2f7ef2" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span><strong>安企神软件</strong><small>企业终端安全管理 · 员工端</small></span>
+    </div>
+    <div class="art">
+      <svg viewBox="0 0 360 340">
+        <defs><linearGradient id="sg" x1="60" y1="30" x2="300" y2="300" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9ccbff"/><stop offset=".5" stop-color="#4f9cf9"/><stop offset="1" stop-color="#2f7ef2"/></linearGradient></defs>
+        <ellipse cx="180" cy="298" rx="126" ry="22" fill="#b9d6f8" opacity=".55"/>
+        <circle cx="180" cy="168" r="128" fill="none" stroke="#c8ddf6" stroke-width="2" stroke-dasharray="4 12"/>
+        <circle cx="180" cy="168" r="96" fill="none" stroke="#d6e7fa" stroke-width="2"/>
+        <circle cx="292" cy="120" r="10" fill="#bfe0ff"/><circle cx="76" cy="196" r="8" fill="#cfe6ff"/><circle cx="252" cy="288" r="7" fill="#c6e2ff"/>
+        <path d="M180 44 282 82v74c0 62-42 102-102 124-60-22-102-62-102-124V82l102-38Z" fill="#dcefff" opacity=".65"/>
+        <path d="M180 62 264 94v62c0 52-35 86-84 105-49-19-84-53-84-105v-62l84-32Z" fill="url(#sg)"/>
+        <rect x="146" y="158" width="68" height="52" rx="12" fill="#fff"/>
+        <path d="M159 158v-14a21 21 0 0 1 42 0v14" stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <circle cx="180" cy="181" r="8" fill="#2f7ef2"/><rect x="176.5" y="185" width="7" height="13" rx="3.5" fill="#2f7ef2"/>
+      </svg>
+    </div>
+    <div class="foot"><i></i>服务全程留痕 · 数据加密传输</div>
+  </aside>
+  <main class="panel">
+    <form class="card" id="f" autocomplete="off">
+      <h1>欢迎登录</h1>
+      <p class="sub">更方便的下一代终端安全管理</p>
+      <label class="field"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span><input id="server" placeholder="服务器地址，例如 121.199.5.238:8787" spellcheck="false"/></label>
+      <label class="field"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M5 20c1.2-3.6 3.8-5.4 7-5.4s5.8 1.8 7 5.4"/></svg></span><input id="user" placeholder="账号" spellcheck="false"/></label>
+      <label class="field"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><input id="pass" type="password" placeholder="密码"/><button type="button" class="eye" id="eye" tabindex="-1"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></label>
+      <div class="captcha hide" id="capbox">
+        <div class="head"><span>安全验证</span><b class="q" id="capq"></b><button type="button" class="rf" id="caprf">换一题</button></div>
+        <label class="field" style="margin-bottom:0"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3 20 6v6c0 5-3.4 8.4-8 9.9C7.4 20.4 4 17 4 12V6l8-3Z"/></svg></span><input id="capa" placeholder="请输入计算结果" inputmode="numeric"/></label>
+      </div>
+      <div class="row">
+        <label class="remember"><input type="checkbox" id="remember" checked/><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 9.5 17.5 19.5 7"/></svg></span><span>记住密码</span></label>
+      </div>
+      <button class="submit" id="btn" type="submit">登 录</button>
+      <p class="msg" id="msg"></p>
+      <div class="bot">账号由管理员统一分配 · 忘记密码请联系管理员</div>
+    </form>
+  </main>
+</div>
+<script>
+(function(){
+  var api = window.employeeApp || {
+    getLoginConfig: function(){ return Promise.resolve({ serverUrl: "", username: "", password: "", remember: true }) },
+    login: function(){ return Promise.resolve({ ok: false, message: "请在安企神员工端中使用本登录窗口" }) },
+    fetchLoginCaptcha: function(){ return Promise.resolve({ ok: false, message: "请在安企神员工端中使用本登录窗口" }) }
+  }
+  var el = function(id){ return document.getElementById(id) }
+  var form = el("f"), server = el("server"), user = el("user"), pass = el("pass"), remember = el("remember"), msg = el("msg"), btn = el("btn"), capbox = el("capbox"), capq = el("capq"), capa = el("capa"), eye = el("eye")
+  var captcha = null
+  var busy = false
+  function say(text, tone){ msg.textContent = text || ""; msg.className = "msg" + (tone ? " " + tone : "") }
+  function setBusy(flag){ busy = flag; btn.disabled = flag; btn.textContent = flag ? "正在登录…" : "登 录" }
+  function showCaptcha(challenge){ captcha = challenge || null; capbox.className = "captcha"; capq.textContent = challenge ? challenge.question : "验证码加载失败"; capa.value = "" }
+  function loadCaptcha(){
+    say("正在获取验证码…")
+    api.fetchLoginCaptcha(server.value).then(function(result){
+      if (result && result.ok) { showCaptcha(result.challenge); say("请完成安全验证后再登录") }
+      else { showCaptcha(null); say((result && result.message) || "验证码加载失败", "error") }
+    }).catch(function(){ showCaptcha(null); say("验证码加载失败", "error") })
+  }
+  eye.addEventListener("click", function(){ pass.type = pass.type === "password" ? "text" : "password" })
+  el("caprf").addEventListener("click", loadCaptcha)
+  api.getLoginConfig().then(function(cfg){
+    cfg = cfg || {}
+    server.value = cfg.serverUrl || ""
+    user.value = cfg.username || ""
+    pass.value = cfg.password || ""
+    remember.checked = cfg.remember !== false
+    if (!server.value) server.focus(); else if (!user.value) user.focus(); else if (!pass.value) pass.focus(); else btn.focus()
+  }).catch(function(){})
+  form.addEventListener("submit", function(event){
+    event.preventDefault()
+    if (busy) return
+    var serverUrl = server.value.trim()
+    if (!serverUrl) { say("请填写服务器地址", "error"); server.focus(); return }
+    if (!user.value.trim()) { say("请填写账号", "error"); user.focus(); return }
+    if (!pass.value) { say("请填写密码", "error"); pass.focus(); return }
+    if (captcha && !capa.value.trim()) { say("请输入验证码", "error"); capa.focus(); return }
+    setBusy(true); say("正在登录…")
+    api.login({ serverUrl: serverUrl, username: user.value.trim(), password: pass.value, remember: remember.checked, captchaId: captcha ? captcha.id : "", captchaAnswer: capa.value.trim() }).then(function(result){
+      result = result || {}
+      if (result.ok) { say("登录成功，正在进入系统…", "ok"); return }
+      if (result.code === "CAPTCHA_REQUIRED" || result.code === "CAPTCHA_INVALID") { say(result.message || "请输入验证码", "error"); setBusy(false); loadCaptcha(); return }
+      say(result.message || "登录失败，请稍后重试", "error")
+      setBusy(false)
+    }).catch(function(error){
+      say((error && error.message) || "登录失败，请稍后重试", "error")
+      setBusy(false)
+    })
+  })
+})()
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+.chat-attachment { display:flex; max-width:100%; flex-direction:column; gap:7px; }
+.chat-attachment img { display:block; max-width:100%; max-height:240px; border-radius:8px; object-fit:contain; background:#f3f6f9; }
+.chat-attachment video { display:block; width:100%; max-width:360px; max-height:260px; border-radius:8px; background:#111820; }
+.chat-attachment audio { width:100%; max-width:360px; }
+.chat-attachment-file { display:flex; min-width:220px; align-items:center; gap:8px; padding:8px; border:1px solid rgba(111,143,175,.28); border-radius:7px; background:rgba(245,249,253,.92); }
+.chat-attachment-file > span { display:flex; width:32px; height:32px; flex:none; align-items:center; justify-content:center; border-radius:7px; color:#3974ac; background:#e7f1fb; }
+.chat-attachment-file > div { min-width:0; flex:1; }
+.chat-attachment-file b { display:block; max-width:220px; overflow:hidden; color:#41576d; font-size:9.5px; font-weight:600; text-overflow:ellipsis; white-space:nowrap; }
+.chat-attachment-file small { display:block; margin-top:3px; color:#8b99a7; font-size:8px; }
+.chat-attachment-file a,.chat-attachment-caption a { display:flex; flex:none; align-items:center; gap:3px; color:#3579bd; font-size:8px; text-decoration:none; }
+.chat-attachment-caption { display:flex; align-items:center; gap:7px; color:inherit; font-size:8.5px; }
+.chat-attachment-caption span { display:flex; min-width:0; flex:1; align-items:center; gap:4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.chat-attachment-caption small { color:inherit; opacity:.72; }
+.realtime-chat-message.is-mine .chat-attachment-file { border-color:rgba(255,255,255,.35); background:rgba(255,255,255,.16); }
+.realtime-chat-message.is-mine .chat-attachment-file b,.realtime-chat-message.is-mine .chat-attachment-file a,.realtime-chat-message.is-mine .chat-attachment-caption { color:#fff; }
+.realtime-chat-message.is-mine .chat-attachment-file small { color:rgba(255,255,255,.72); }
+.employee-chat-message.is-mine .chat-attachment-file { border-color:rgba(255,255,255,.35); background:rgba(255,255,255,.16); }
+.employee-chat-message.is-mine .chat-attachment-file b,.employee-chat-message.is-mine .chat-attachment-file a,.employee-chat-message.is-mine .chat-attachment-caption { color:#fff; }
+.employee-chat-message.is-mine .chat-attachment-file small { color:rgba(255,255,255,.72); }

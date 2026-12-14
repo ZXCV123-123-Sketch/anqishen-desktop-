@@ -1,0 +1,22 @@
+.internal-connections-page { min-height:0; }
+.internal-connection-stats { grid-template-columns:repeat(4,minmax(145px,1fr)); }
+.internal-connection-stats .is-orange { color:#b87436; background:#fff5e9; }
+.internal-connection-primary-grid { grid-template-columns:1.25fr .8fr .65fr; }
+.internal-connection-table { overflow:auto; }
+.internal-connection-row { display:grid; min-width:1130px; min-height:61px; grid-template-columns:minmax(200px,1.15fr) 92px minmax(220px,1.25fr) 115px 70px 145px 215px; align-items:center; gap:9px; padding:8px 12px; border-bottom:1px solid #edf1f5; color:#6b7c8e; font-size:8.5px; }
+.internal-connection-row.is-head { min-height:34px; color:#8997a5; background:#f7f9fc; font-size:8px; }
+.internal-connection-row:not(.is-head):hover { background:#fbfdff; }
+.internal-connection-row .website-resource-cell>i.is-web { color:#4b7fae; background:#edf5fc; }
+.internal-connection-row .website-resource-cell>i.is-share { color:#4c8b64; background:#eef8f2; }
+.internal-connection-row .website-resource-cell>i.is-remote { color:#8a63a7; background:#f5effa; }
+.internal-connection-row .website-resource-cell>i.is-database { color:#b57836; background:#fff5e8; }
+.internal-connection-row .website-resource-cell>i.is-other { color:#697b8e; background:#f1f4f7; }
+.internal-type { display:inline-flex; padding:3px 7px; border-radius:9px; font-size:7.5px; font-style:normal; white-space:nowrap; }
+.internal-type.is-web { color:#557ba5; background:#edf5fc; }
+.internal-type.is-share { color:#43805a; background:#edf8ef; }
+.internal-type.is-remote { color:#7a5795; background:#f4eef9; }
+.internal-type.is-database { color:#9b672f; background:#fff5e8; }
+.internal-type.is-other { color:#64768a; background:#f0f3f6; }
+.internal-connection-address { display:block; overflow:hidden; padding:4px 7px; border-radius:4px; color:#526f8b; background:#f5f8fb; font-size:8px; text-overflow:ellipsis; white-space:nowrap; }
+.internal-connection-dialog { width:min(760px,95vw); }
+@media(max-width:1100px) { .internal-connection-stats { grid-template-columns:repeat(2,1fr); }.internal-connection-primary-grid { grid-template-columns:1fr; } }

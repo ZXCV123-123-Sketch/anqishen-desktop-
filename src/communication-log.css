@@ -1,0 +1,27 @@
+.communication-log-page { min-height:0; }
+.communication-log-stats { grid-template-columns:repeat(3,minmax(150px,1fr)); }
+.communication-log-filters { display:flex; align-items:center; gap:9px; padding:10px 12px; border:1px solid #dce5ef; border-radius:6px; background:#fff; }
+.communication-log-filters label { display:flex; height:31px; flex:1; align-items:center; gap:7px; padding:0 10px; border:1px solid #cfd9e4; border-radius:4px; color:#8391a0; background:#fbfdff; }
+.communication-log-filters input { min-width:0; flex:1; border:0; outline:0; color:#52667b; background:transparent; font-size:10px; }
+.communication-log-filters label svg { color:#7e91a5; }
+.communication-log-filters select { height:31px; padding:0 25px 0 9px; border:1px solid #cfd9e4; border-radius:4px; outline:0; color:#5a6f84; background:#fff; font-size:10px; }
+.communication-log-table { display:flex; flex:1; min-height:0; flex-direction:column; overflow:hidden; border:1px solid #dce5ef; border-radius:6px; background:#fff; }
+.communication-log-row { display:grid; min-height:43px; grid-template-columns:140px 110px 110px minmax(220px,1fr) 110px 145px; align-items:center; gap:10px; padding:0 13px; border-bottom:1px solid #edf1f5; color:#6a7d90; font-size:9.5px; }
+.communication-log-row.is-head { min-height:36px; color:#8795a4; background:#f6f9fc; font-size:9px; }
+.communication-log-body { flex:1; min-height:0; overflow:auto; }
+.communication-log-body .communication-log-row:hover { background:#fbfdff; }
+.communication-log-employee { display:flex; min-width:0; align-items:center; gap:7px; }
+.communication-log-employee i { display:flex; width:25px; height:25px; flex:none; align-items:center; justify-content:center; border-radius:7px; color:#4779aa; background:#edf5fc; font-size:9px; font-style:normal; }
+.communication-log-employee b { overflow:hidden; color:#4d6278; font-weight:500; text-overflow:ellipsis; white-space:nowrap; }
+.communication-log-direction { display:flex; align-items:center; gap:4px; width:fit-content; padding:3px 6px; border-radius:9px; font-size:8.5px; }
+.communication-log-direction.is-admin { color:#3d72aa; background:#edf5ff; }
+.communication-log-direction.is-employee { color:#3f8549; background:#eef8ef; }
+.communication-log-content { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.communication-log-state { display:flex; min-height:210px; flex-direction:column; align-items:center; justify-content:center; gap:7px; color:#8b98a6; font-size:10px; }
+.communication-log-state strong { color:#5b6f83; font-size:11px; font-weight:500; }
+.communication-log-state.is-error strong { color:#a65149; }
+@media (max-width:1250px) { .communication-log-page { overflow:auto; }.communication-log-stats { grid-template-columns:repeat(3,1fr); }.communication-log-table { min-height:430px; }.communication-log-row { grid-template-columns:130px 100px 100px minmax(220px,1fr) 100px 135px; } }
+
+.communication-log-content { display:flex; min-width:0; align-items:center; gap:6px; }
+.communication-log-content > :first-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.communication-log-attachment { display:flex; flex:none; align-items:center; gap:3px; color:#3476b7; font-size:8px; text-decoration:none; }

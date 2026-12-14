@@ -1,0 +1,29 @@
+.communication-list-page { min-height:0; }
+.communication-list-page .app-control-head > div:first-child > span { color:#4c6ea8; background:#edf3ff; }
+.communication-auto-refresh { display:flex; align-items:center; gap:5px; color:#738497; font-size:9px; white-space:nowrap; }
+.communication-auto-refresh input { accent-color:#397fc6; }
+.communication-list-stats { grid-template-columns:repeat(5,minmax(125px,1fr)); }
+.communication-list-stats article b { overflow:hidden; max-width:190px; text-overflow:ellipsis; white-space:nowrap; }
+.communication-list-toolbar { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:9px 12px; border:1px solid #dce5ef; border-radius:6px; background:#fff; }
+.communication-list-toolbar-controls { display:flex; flex:1; align-items:center; gap:8px; min-width:0; }
+.communication-list-toolbar label { display:flex; flex:1; align-items:center; gap:7px; max-width:520px; height:31px; padding:0 9px; border:1px solid #ccd7e4; border-radius:4px; color:#8a98a8; }
+.communication-list-toolbar input { flex:1; border:0; outline:0; color:#4c5d71; background:transparent; font-size:10px; }
+.communication-protocol-filter,.communication-status-filter { height:31px; min-width:108px; padding:0 26px 0 9px; border:1px solid #ccd7e4; border-radius:4px; outline:0; color:#5d7085; background:#fff; font-size:10px; cursor:pointer; }
+.communication-protocol-filter:focus,.communication-status-filter:focus { border-color:#75a7d8; box-shadow:0 0 0 2px rgba(57,127,198,.1); }
+.communication-list-toolbar > span { color:#8796a7; font-size:9px; white-space:nowrap; }
+.communication-list-table { flex:1; min-height:0; overflow:auto; border:1px solid #dce5ef; border-radius:6px; background:#fff; }
+.communication-list-row { display:grid; grid-template-columns:minmax(260px,1.3fr) 72px 88px minmax(175px,.95fr) minmax(175px,.95fr) 65px; align-items:center; gap:10px; min-height:58px; padding:8px 14px; border-bottom:1px dashed #e7edf4; color:#61758a; font-size:9.5px; }
+.communication-list-row.is-head { position:sticky; top:0; z-index:1; min-height:36px; color:#91a0b1; background:#fafcfe; font-size:8.5px; }
+.communication-list-row > span:first-child { display:grid; grid-template-columns:18px minmax(0,1fr); align-items:center; gap:6px; color:#4c6fa8; }
+.communication-list-row.is-head > span { display:block; }
+.communication-list-row b { overflow:hidden; color:#40566d; font-size:10px; font-weight:500; text-overflow:ellipsis; white-space:nowrap; }
+.communication-list-row small { display:block; margin-top:3px; overflow:hidden; color:#99a7b4; font-size:8px; text-overflow:ellipsis; white-space:nowrap; }
+.communication-list-row em { display:inline-flex; width:max-content; padding:3px 7px; border-radius:10px; color:#6b7a8c; background:#f1f4f7; font-size:8px; font-style:normal; white-space:nowrap; }
+.communication-list-row em.is-tcp { color:#3974b8; background:#edf5ff; }
+.communication-list-row em.is-udp { color:#8a6b36; background:#fff7e8; }
+.communication-list-row em.is-established { color:#3f8067; background:#edf8f3; }
+.communication-list-row em.is-listening { color:#527295; background:#eef4fa; }
+.communication-list-row > span:nth-child(4),.communication-list-row > span:nth-child(5) { overflow:hidden; font-family:Consolas,monospace; text-overflow:ellipsis; white-space:nowrap; }
+.communication-inline-error { display:flex; align-items:center; gap:7px; padding:7px 10px; border:1px solid #eed4d0; border-radius:4px; color:#ad5148; background:#fff7f6; font-size:10px; }
+.communication-inline-error button { margin-left:auto; border:0; color:#ad5148; background:transparent; text-decoration:underline; }
+@media (max-width:1250px) { .communication-list-page { overflow:auto; }.communication-list-stats { grid-template-columns:repeat(2,1fr); }.communication-list-table { overflow-x:auto; }.communication-list-row { min-width:1000px; } }

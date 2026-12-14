@@ -1,0 +1,33 @@
+.remote-assistance-page { min-height:0; }
+.remote-assistance-stats { grid-template-columns:repeat(5,minmax(130px,1fr)); }
+.remote-assistance-interval { height:31px; padding:0 22px 0 9px; border:1px solid #ccd7e4; border-radius:3px; outline:0; color:#5d7085; background:#fff; font-size:10px; }
+.app-control-head .remote-control-toggle { color:#fff; border:1px solid #286dc4; background:#317bd3; }
+.app-control-head .remote-control-toggle.is-active { border-color:#b74e45; background:#c65b51; }
+.app-control-head .remote-control-toggle:disabled { border-color:#c7d0db; color:#8c99a8; background:#edf1f5; cursor:not-allowed; }
+.remote-assistance-notice { display:flex; align-items:center; gap:7px; min-height:34px; padding:7px 10px; border:1px solid #ead8b8; border-radius:4px; color:#7b6237; background:#fffaf0; font-size:10px; }
+.remote-assistance-notice.is-active { border-color:#bcdfc2; color:#3c7647; background:#f2fbf3; }
+.remote-assistance-layout { display:grid; flex:1; min-height:0; grid-template-columns:minmax(0,1fr) 270px; gap:10px; }
+.remote-assistance-stage { position:relative; display:flex; min-width:0; min-height:260px; align-items:center; justify-content:center; overflow:hidden; border:1px solid #cfd9e5; border-radius:6px; background:#171c23; }
+.remote-assistance-stage.is-controlling { border-color:#4d9b61; box-shadow:inset 0 0 0 1px rgba(77,155,97,.2); }
+.remote-assistance-screen { display:block; width:100%; height:100%; max-width:100%; max-height:100%; object-fit:contain; user-select:none; }
+.remote-assistance-stage.is-controlling .remote-assistance-screen { cursor:crosshair; }
+.remote-assistance-overlay { position:absolute; left:50%; bottom:14px; transform:translateX(-50%); padding:6px 10px; border-radius:4px; color:#dce8f5; background:rgba(21,34,48,.82); font-size:9px; pointer-events:none; white-space:nowrap; }
+.remote-assistance-stage.is-controlling .remote-assistance-overlay { color:#d9f4dd; background:rgba(29,92,43,.82); }
+.remote-assistance-fullscreen-button { position:absolute; top:12px; right:12px; display:flex; align-items:center; gap:5px; padding:5px 8px; border:1px solid #62768b; border-radius:4px; color:#dce9f7; background:rgba(24,38,53,.72); font-size:9px; cursor:pointer; }
+.remote-control-panel { display:flex; min-height:0; flex-direction:column; gap:10px; padding:13px; overflow:auto; border:1px solid #dce5ef; border-radius:6px; background:#fff; }
+.remote-control-panel > header { display:flex; align-items:flex-start; gap:8px; padding-bottom:10px; border-bottom:1px solid #edf1f5; color:#3b74ad; }
+.remote-control-panel > header strong { display:block; color:#40556c; font-size:11.5px; }
+.remote-control-panel > header small { display:block; margin-top:4px; color:#929fac; font-size:9px; line-height:1.5; }
+.remote-control-keys { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+.remote-control-keys button { min-height:28px; border:1px solid #d3dde8; border-radius:4px; color:#587089; background:#f8fbfe; font-size:9px; cursor:pointer; }
+.remote-control-keys button:hover:not(:disabled) { border-color:#7faedc; color:#2e6fab; background:#eef6ff; }
+.remote-control-keys button:disabled { color:#aeb8c2; background:#f4f6f8; cursor:not-allowed; }
+.remote-text-control { display:flex; flex-direction:column; gap:6px; }
+.remote-text-control textarea { min-height:86px; resize:vertical; padding:8px; border:1px solid #d4dee8; border-radius:4px; outline:0; color:#50647a; background:#fbfdff; font:10px/1.6 inherit; }
+.remote-text-control textarea:focus { border-color:#6fa5db; box-shadow:0 0 0 2px rgba(64,132,201,.1); }
+.remote-text-control button { display:flex; height:30px; align-items:center; justify-content:center; gap:5px; border:1px solid #2f76d2; border-radius:4px; color:#fff; background:#2f76d2; font-size:10px; cursor:pointer; }
+.remote-text-control button:disabled { border-color:#cbd6e2; color:#8f9ba8; background:#eef2f6; cursor:not-allowed; }
+.remote-control-tips { padding:9px; border-radius:4px; color:#7c8997; background:#f6f9fc; font-size:9px; line-height:1.65; }
+.remote-control-tips span { color:#536d88; font-weight:600; }
+.remote-control-tips p { margin:3px 0 0; }
+@media (max-width:1250px) { .remote-assistance-page { overflow:auto; }.remote-assistance-stats { grid-template-columns:repeat(2,1fr); }.remote-assistance-layout { flex:none; grid-template-columns:1fr; }.remote-assistance-stage { min-height:420px; }.remote-control-panel { max-height:none; } }

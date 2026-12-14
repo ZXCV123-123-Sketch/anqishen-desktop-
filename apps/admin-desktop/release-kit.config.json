@@ -1,0 +1,10 @@
+{
+  "sparkle": {
+    "allowInsecureFeed": true,
+    "loadSmoke": "warn",
+    "headers": "kit"
+  },
+  "releaseNotes": {
+    "strict": false
+  }
+}

@@ -1,0 +1,240 @@
+/* ============================ 部门 / 客户端列表 ============================ */
+.department-page {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  overflow: hidden;
+}
+
+.department-page-head {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--line);
+  background: #fbfcfe;
+  color: var(--text-sub);
+  font-size: 11.5px;
+  flex: none;
+}
+
+.department-body { display: flex; flex: 1; min-height: 0; flex-direction: column; background: #fff; }
+
+.department-hero {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  height: 104px;
+  padding: 10px 38px;
+  border-bottom: 1px solid #dfe5ed;
+  background: linear-gradient(180deg, #fff, #fbfdff);
+  flex: none;
+}
+.department-hero-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 57px;
+  height: 57px;
+  color: #438ce5;
+  border: 1px solid #d1e2f6;
+  border-radius: 4px;
+  background: #f2f8ff;
+  box-shadow: 0 2px 8px rgba(55, 115, 190, .06);
+}
+.department-hero-copy { display: flex; align-items: flex-start; flex-direction: column; gap: 9px; }
+.department-hero-copy h2 { margin: 0; color: #384354; font-size: 23px; font-weight: 400; }
+.department-hero-copy button { display: inline-flex; align-items: center; gap: 4px; color: #2e83e8; font-size: 11.5px; }
+.department-hero-copy button:hover { text-decoration: underline; }
+
+.department-table-shell { display: flex; flex: 1; min-height: 0; flex-direction: column; padding: 17px 17px 0; }
+.department-table-scroll { flex: 1; min-height: 0; overflow: auto; border: 1px solid #cbd4df; }
+.department-table { min-width: 1110px; background: #fff; }
+.department-table-head,
+.department-table-row {
+  display: grid;
+  grid-template-columns: 30px minmax(115px, .75fr) minmax(92px, .65fr) minmax(120px, .82fr) minmax(120px, .82fr) minmax(160px, 1.1fr) minmax(250px, 1.8fr) 112px 74px;
+  align-items: center;
+}
+.department-table-head {
+  height: 32px;
+  border-bottom: 1px solid #cbd4df;
+  background: #f7f9fc;
+  color: #515b68;
+  font-size: 11px;
+  font-weight: 600;
+}
+.department-table-head > * {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  text-align: left;
+  border-right: 1px solid #e1e6ed;
+}
+.department-table-head > *:last-child { border-right: 0; }
+.department-table-head button:hover { color: var(--blue); background: #eef4fc; }
+.sort-arrow { margin-left: 5px; font-size: 8px; color: #8b96a4; }
+.sort-arrow.is-asc { color: var(--blue); }
+
+.department-table-body { min-height: 0; }
+.department-table-row {
+  width: 100%;
+  min-height: 32px;
+  border-bottom: 1px solid #edf0f4;
+  color: #5b6571;
+  font-size: 11px;
+  text-align: left;
+}
+.department-bulk-bar { display: flex; align-items: center; justify-content: space-between; min-height: 38px; padding: 0 10px; border: 1px solid #cbd4df; border-bottom: 0; background: #f4f8fe; color: #667487; font-size: 10.5px; }
+.department-bulk-bar b { color: #2e76d2; }
+.department-bulk-actions { display: flex; align-items: center; gap: 8px; }
+.department-bulk-actions button { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 9px; border: 1px solid #bfd2e8; border-radius: 3px; color: #3976bd; background: #fff; font-size: 10.5px; }
+.department-bulk-actions button:hover { background: #edf5ff; }
+.department-bulk-actions button.danger { border-color: #e4c7c2; color: #b6574c; }
+.department-bulk-actions button.danger:hover { background: #fff5f3; }
+.department-select-all,
+.department-row-check { display: flex; align-items: center; justify-content: center; }
+.department-select-all input,
+.department-row-check input { width: 13px; height: 13px; accent-color: #2e76d2; cursor: pointer; }
+.department-table-row { cursor: pointer; outline: 0; }
+.department-table-row:focus-visible { box-shadow: inset 0 0 0 2px rgba(46, 118, 210, .28); }
+.department-table-row:hover { background: #f3f8ff; }
+.department-table-row.is-selected { background: #e9f2ff; }
+.department-table-row.is-checked { background: #eef6ff; }
+.department-table-row > span {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 0 8px;
+  border-right: 1px solid #eef1f5;
+  white-space: nowrap;
+}
+.department-table-row > span:last-child { border-right: 0; }
+.department-client-name { gap: 5px; color: #3d4857; }
+.department-client-name svg { color: #6a98d2; flex: none; }
+.department-table-row .is-online { color: #519d39; }
+.department-table-row .is-offline { color: #7f8995; }
+
+.department-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 30px;
+  padding: 0 1px 0 8px;
+  border: 1px solid #dce2ea;
+  border-top: 0;
+  background: #fbfcfe;
+  color: #6e7886;
+  font-size: 10.5px;
+}
+.department-page-controls { display: flex; align-items: center; gap: 8px; }
+.department-page-controls button { display: flex; align-items: center; justify-content: center; width: 16px; height: 20px; color: #9aa4b0; }
+.department-page-controls button:hover { color: var(--blue); }
+.department-page-controls > span {
+  min-width: 20px;
+  height: 18px;
+  line-height: 18px;
+  text-align: center;
+  border: 1px solid #d7dfe9;
+  background: #fff;
+  color: #4275bb;
+}
+
+.department-searchbar { display: flex; align-items: center; justify-content: space-between; height: 45px; padding: 7px 17px 8px; flex: none; }
+.department-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: min(500px, 52%);
+  height: 28px;
+  padding-left: 8px;
+  border: 1px solid #cbd4df;
+  border-radius: 2px;
+  background: #fff;
+  color: #919aa6;
+}
+.department-search:focus-within { border-color: #6d9edc; box-shadow: 0 0 0 2px rgba(40, 107, 213, .08); }
+.department-search input { flex: 1; min-width: 0; border: 0; outline: 0; color: var(--text); background: transparent; font-size: 11px; }
+.department-search input::placeholder { color: #a8b0bb; }
+.department-search > button { align-self: stretch; width: 35px; border-left: 1px solid #cbd4df; color: #6d7887; }
+.department-search > button:hover { color: var(--blue); background: #f2f7ff; }
+
+.conflict-checkbox { display: inline-flex; align-items: center; gap: 5px; color: #737d8a; font-size: 10.5px; cursor: pointer; }
+.conflict-checkbox input { width: 13px; height: 13px; accent-color: var(--blue); }
+
+.department-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 240px; color: #aab3bf; font-size: 11px; }
+.department-empty strong { color: #6c7684; font-size: 12px; font-weight: 500; }
+
+.department-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 60px;
+  z-index: 10;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  border: 1px solid #c8d9ef;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, .98);
+  color: #3a6499;
+  font-size: 11.5px;
+  box-shadow: 0 8px 24px rgba(31, 60, 103, .16);
+}
+
+@media (max-width: 1320px) {
+  .department-hero { padding-left: 24px; }
+  .department-table-shell { padding-left: 10px; padding-right: 10px; }
+  .department-searchbar { padding-left: 10px; padding-right: 10px; }
+}
+
+/* 部门客户端接口态 */
+.department-data-error {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 30px;
+  padding: 0 17px;
+  border-bottom: 1px solid #f0d7d3;
+  background: #fff7f5;
+  color: #b05b50;
+  font-size: 10.5px;
+  flex: none;
+}
+.department-data-error button {
+  margin-left: auto;
+  padding: 3px 9px;
+  border: 1px solid #e2bcb7;
+  border-radius: 3px;
+  color: #a84f45;
+  background: #fff;
+}
+.department-loading {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 9px 8px;
+}
+.department-loading span {
+  display: block;
+  width: 100%;
+  height: 18px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #f0f3f8 25%, #f9fbfd 50%, #f0f3f8 75%);
+  background-size: 200% 100%;
+  animation: department-loading-shimmer 1.1s linear infinite;
+}
+@keyframes department-loading-shimmer { to { background-position: -200% 0; } }
+
+.department-hero-actions { display: flex; align-items: center; gap: 17px; }
+.department-hero-actions button { display: inline-flex; align-items: center; gap: 4px; color: #2e83e8; font-size: 11.5px; }
+.department-hero-actions button:hover { text-decoration: underline; }

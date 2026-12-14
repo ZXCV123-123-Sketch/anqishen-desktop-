@@ -1,0 +1,58 @@
+.employee-notification-backdrop { position:fixed; inset:0; z-index:1600; display:flex; align-items:center; justify-content:center; padding:24px; background:rgba(14,24,36,.48); backdrop-filter:blur(2px); }
+.employee-notification-modal { display:flex; width:min(680px,94vw); height:min(700px,84vh); flex-direction:column; overflow:hidden; border:1px solid #d5e0eb; border-radius:12px; background:#fff; box-shadow:0 24px 80px rgba(11,29,48,.28); }
+.employee-notification-modal > header { display:flex; align-items:center; gap:10px; padding:15px 18px; border-bottom:1px solid #e6edf4; background:linear-gradient(90deg,#f8fbff,#fff); }
+.employee-notification-modal > header > div { display:flex; flex:1; align-items:center; gap:9px; }
+.employee-notification-modal > header > div > span { display:flex; width:36px; height:36px; align-items:center; justify-content:center; border-radius:9px; color:#3374bd; background:#eaf4ff; }
+.employee-notification-modal > header strong { display:block; color:#354b62; font-size:14px; }
+.employee-notification-modal > header small { display:block; margin-top:4px; color:#8d9aa8; font-size:9px; }
+.employee-notification-modal > header em { padding:4px 8px; border-radius:10px; color:#3d73ac; background:#edf5ff; font-size:9px; font-style:normal; }
+.employee-notification-modal > header button { display:flex; width:31px; height:31px; align-items:center; justify-content:center; border:1px solid #d3dde7; border-radius:7px; color:#718293; background:#fff; cursor:pointer; }
+.employee-notification-list { display:flex; flex:1; min-height:0; flex-direction:column; gap:9px; overflow:auto; padding:14px; background:#f7fafc; }
+.employee-notification-card { display:flex; align-items:flex-start; gap:10px; padding:13px; border:1px solid #dde6ef; border-left:4px solid #3b82f6; border-radius:8px; background:#fff; }
+.employee-notification-card.is-important { border-left-color:#f59e0b; background:linear-gradient(90deg,#fffaf0,#fff 34%); }
+.employee-notification-card.is-urgent { border-left-color:#ef4444; background:linear-gradient(90deg,#fff1f1,#fff 34%); }
+.employee-notification-card.is-unread { border-color:#bcd7f1; box-shadow:inset 3px 0 #4d8bd0; }
+.employee-notification-icon { display:flex; width:34px; height:34px; flex:none; align-items:center; justify-content:center; border-radius:9px; color:#1d4ed8; background:#dbeafe; }
+.employee-notification-icon.is-important { color:#b45309; background:#ffedd5; }
+.employee-notification-icon.is-urgent { color:#dc2626; background:#fee2e2; }
+
+.employee-notification-card > div:nth-child(2) { min-width:0; flex:1; }
+.employee-notification-card-head { display:flex; align-items:center; gap:6px; }
+.employee-notification-card-head strong { color:#40556b; font-size:11px; }
+.employee-notification-card-head em { padding:2px 7px; border-radius:8px; color:#1d4ed8; background:#dbeafe; font-size:8px; font-style:normal; font-weight:600; }
+.employee-notification-card-head em.is-important { color:#b45309; background:#ffedd5; }
+.employee-notification-card-head em.is-urgent { color:#dc2626; background:#fee2e2; }
+
+.employee-notification-card-head i { width:6px; height:6px; border-radius:50%; background:#397fc8; }
+.employee-notification-card p { display:-webkit-box; margin:6px 0; overflow:hidden; color:#61758a; font-size:10px; line-height:1.65; white-space:pre-wrap; overflow-wrap:anywhere; -webkit-box-orient:vertical; -webkit-line-clamp:2; }
+.employee-notification-card p.is-expanded { display:block; overflow:visible; color:#435b72; font-size:12.5px; line-height:1.75; -webkit-line-clamp:unset; }
+.employee-notification-card small { color:#96a2ae; font-size:8px; }
+.employee-notification-status { display:flex; flex:none; flex-direction:row; align-items:center; justify-content:flex-end; gap:6px; }
+.employee-notification-status button,.employee-notification-status span { display:flex; align-items:center; gap:4px; padding:4px 7px; border:1px solid #d3dde7; border-radius:4px; color:#657b90; background:#fff; font-size:8px; }
+.employee-notification-status button { cursor:pointer; }.employee-notification-status span { border-color:transparent; color:#3f8549; background:#eef8ef; }
+.employee-notification-expand { border-color:#bfd2e7 !important; color:#356fa7 !important; background:#f5f9ff !important; }
+.employee-notification-delete { border-color:#e7cdc9 !important; color:#b3534b !important; background:#fff !important; }
+.employee-notification-delete:hover { background:#fff6f5 !important; }
+.employee-notification-delete-confirm { grid-column:1/-1; display:flex; align-items:center; gap:7px; margin-top:3px; padding:8px 9px; border:1px solid #eccbc7; border-radius:6px; color:#a34e46; background:linear-gradient(90deg,#fff4f2,#fff9f8); }
+.employee-notification-delete-confirm > span { flex:1; color:#80524d; font-size:9px; }
+.employee-notification-delete-confirm > div { display:flex; align-items:center; gap:6px; }
+.employee-notification-delete-confirm button { display:flex; height:25px; align-items:center; gap:4px; padding:0 8px; border:1px solid #d5dde5; border-radius:4px; color:#63778a; background:#fff; font-size:8px; cursor:pointer; }
+.employee-notification-delete-confirm button.is-danger { border-color:#d8a7a2; color:#fff; background:#c75d53; }
+.employee-notification-delete-confirm button:disabled { opacity:.55; cursor:wait; }
+.employee-notification-delete-confirm em { flex-basis:100%; color:#a34e46; font-size:8px; font-style:normal; }
+.employee-notification-state { display:flex; flex:1; flex-direction:column; align-items:center; justify-content:center; gap:7px; color:#8997a5; font-size:10px; }
+.employee-notification-state strong { color:#5b6f82; font-size:11px; font-weight:500; }.employee-notification-state.is-error strong { color:#a65048; }
+@media (max-width:650px) { .employee-notification-backdrop { padding:10px; }.employee-notification-modal { width:100%; height:90vh; } }
+
+
+
+.employee-notification-card-content { min-width:0; flex:0 1 360px !important; }
+.employee-notification-actions-spacer { flex:1; }
+.employee-notification-status { min-width:max-content; }
+@media (max-width:760px) { .employee-notification-card-content { flex:1 !important; }.employee-notification-actions-spacer { display:none; }.employee-notification-status { min-width:max-content; } }
+
+.employee-notification-card { display:grid; grid-template-columns:34px minmax(0,1fr) auto; align-items:start; }
+.employee-notification-card-content { grid-column:2; width:auto; flex:none !important; }
+.employee-notification-card .employee-notification-status { grid-column:3; min-width:max-content; }
+.employee-notification-actions-spacer { display:none; }
+@media (max-width:760px) { .employee-notification-card { grid-template-columns:34px minmax(0,1fr); }.employee-notification-card-content { grid-column:2; }.employee-notification-card .employee-notification-status { grid-column:2; min-width:0; justify-content:flex-start; flex-wrap:wrap; margin-top:4px; }.employee-notification-actions-spacer { display:none; } }

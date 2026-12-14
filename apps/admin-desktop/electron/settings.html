@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>管理端连接设置</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px; font-family: "Microsoft YaHei", "Segoe UI", sans-serif; color: #35506b; background: #f4f8fc; }
+    h1 { margin: 0 0 8px; font-size: 18px; }
+    p { margin: 0 0 16px; color: #7d90a3; font-size: 13px; line-height: 1.6; }
+    input { width: 100%; height: 38px; padding: 0 12px; border: 1px solid #cfdae6; border-radius: 6px; color: #35506b; font-size: 13px; outline: none; }
+    input:focus { border-color: #5590c9; box-shadow: 0 0 0 3px rgba(85,144,201,.12); }
+    .row { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+    button { height: 34px; padding: 0 18px; border-radius: 6px; font-size: 13px; cursor: pointer; }
+    #save { border: 1px solid #3476c4; color: #fff; background: #3476c4; }
+    #close { border: 1px solid #d0dae5; color: #5d7185; background: #fff; }
+    #msg { margin-top: 12px; font-size: 12px; color: #4a7a52; min-height: 18px; }
+  </style>
+</head>
+<body>
+  <h1>管理端连接设置</h1>
+  <p>填写中心管理端地址。新电脑连接后，会直接展示与管理端相同的数据。<br />例如：http://192.168.2.163:8787</p>
+  <input id="url" placeholder="http://192.168.2.163:8787" />
+  <div class="row">
+    <button id="close" type="button">取消</button>
+    <button id="save" type="button">保存并连接</button>
+  </div>
+  <div id="msg"></div>
+  <script>
+    const input = document.getElementById("url")
+    const msg = document.getElementById("msg")
+    const save = document.getElementById("save")
+    const close = document.getElementById("close")
+    if (window.desktopApp?.getServerConfig) {
+      window.desktopApp.getServerConfig().then((config) => {
+        input.value = config.serverUrl || ""
+        if (config.mode === "remote") msg.textContent = "当前为远程模式，已连接中心管理端"
+      }).catch(() => {})
+    }
+    close.onclick = () => window.close()
+    save.onclick = async () => {
+      msg.style.color = "#7d90a3"
+      msg.textContent = "正在连接..."
+      const result = await window.desktopApp.applyServerUrl(input.value)
+      if (result.ok) {
+        msg.style.color = "#4a7a52"
+        msg.textContent = "连接成功"
+        setTimeout(() => window.close(), 800)
+      } else {
+        msg.style.color = "#c0392b"
+        msg.textContent = result.message || "连接失败"
+      }
+    }
+  </script>
+</body>
+</html>

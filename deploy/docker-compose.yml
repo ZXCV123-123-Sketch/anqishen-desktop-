@@ -1,0 +1,39 @@
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    env_file:
+      - ../.env
+    environment:
+      NODE_ENV: production
+      API_HOST: 0.0.0.0
+      API_PORT: 8787
+    ports:
+      - "${API_BIND:-0.0.0.0}:${API_PORT:-8787}:8787"
+    volumes:
+      - ../server/data:/app/server/data
+      - ../user-data/admin-desktop-updates:/app/apps/admin-desktop/release
+      - ../user-data/employee-desktop-updates:/app/apps/employee-desktop/release
+      - ../user-data/agent-dist:/app/agent-go/dist
+
+  caddy:
+    image: caddy:2.8-alpine
+    profiles: ["https"]
+    restart: unless-stopped
+    depends_on:
+      - app
+    environment:
+      DOMAIN: ${DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

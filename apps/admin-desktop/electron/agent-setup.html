@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>连接与 Agent 安装</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 20px 24px; font-family: "Microsoft YaHei", "Segoe UI", sans-serif; color: #35506b; background: #f4f8fc; }
+    h1 { margin: 0 0 6px; font-size: 17px; }
+    p { margin: 0 0 14px; color: #7d90a3; font-size: 12px; line-height: 1.6; }
+    label { display: block; margin-bottom: 10px; font-size: 12px; color: #587089; }
+    input { width: 100%; height: 36px; margin-top: 5px; padding: 0 11px; border: 1px solid #cfdae6; border-radius: 6px; font-size: 13px; outline: none; }
+    .row { display: flex; gap: 8px; margin-top: 6px; }
+    button { height: 34px; padding: 0 16px; border-radius: 6px; font-size: 12.5px; cursor: pointer; }
+    .primary { border: 1px solid #3476c4; color: #fff; background: #3476c4; }
+    .secondary { border: 1px solid #d0dae5; color: #5d7185; background: #fff; }
+    #status { margin-top: 12px; padding: 10px; border-radius: 6px; background: #eef4fa; color: #587089; font-size: 12px; line-height: 1.6; min-height: 40px; white-space: pre-line; }
+    #status.ok { background: #eef9f0; color: #3f7a4b; }
+    #status.err { background: #fff3f1; color: #a94f47; }
+  </style>
+</head>
+<body>
+  <h1>连接与 Agent 安装</h1>
+  <p>员工账号使用本机 Agent 自动识别设备；管理员账号可以连接中心管理端或使用本机独立模式。</p>
+  <label>管理端地址
+    <input id="serverUrl" placeholder="http://192.168.2.163:8787" />
+  </label>
+  <label>一次性接入令牌（安装 Agent 时填写）
+    <input id="token" placeholder="由管理员在“局域网安装”生成" />
+  </label>
+  <div class="row">
+    <button id="save" class="secondary" type="button">保存并连接</button>
+    <button id="install" class="primary" type="button">安装并启动 Agent</button>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <button id="refresh" class="secondary" type="button">检测 Agent 状态</button>
+    <button id="start" class="secondary" type="button">启动 Agent 服务</button>
+  </div>
+  <div id="status">正在读取状态...</div>
+  <script>
+    const serverInput = document.getElementById("serverUrl")
+    const tokenInput = document.getElementById("token")
+    const status = document.getElementById("status")
+    const setStatus = (text, tone = "") => { status.textContent = text; status.className = tone }
+    const renderAgent = (agent) => {
+      if (!agent) { setStatus("未检测到本机 Agent，请点击“安装并启动 Agent”。", "err"); return }
+      setStatus(`已检测到本机 Agent\n设备ID：${agent.deviceId}\n主机名：${agent.hostname}\n管理端：${agent.serverUrl || ""}`, "ok")
+    }
+    const load = async () => {
+      const config = await window.desktopApp.getConfig()
+      serverInput.value = config.serverUrl || ""
+      renderAgent(config.agent)
+    }
+    load().catch(() => setStatus("读取配置失败", "err"))
+    document.getElementById("save").onclick = async () => {
+      setStatus("正在连接管理端...")
+      const result = await window.desktopApp.applyServerUrl(serverInput.value)
+      if (result.ok) { setStatus("管理端连接成功", "ok"); serverInput.value = result.serverUrl } else { setStatus(result.message || "连接失败", "err") }
+    }
+    document.getElementById("install").onclick = async () => {
+      setStatus("正在启动 Agent 安装，请在 UAC 弹窗中点击“是”...")
+      const result = await window.desktopApp.installAgent({ serverUrl: serverInput.value, token: tokenInput.value })
+      if (result.ok) setStatus(result.message || "已启动 Agent 安装", "ok")
+      else setStatus(result.message || "安装启动失败", "err")
+    }
+    document.getElementById("refresh").onclick = async () => {
+      const result = await window.desktopApp.getAgentStatus()
+      renderAgent(result.identity)
+    }
+    document.getElementById("start").onclick = async () => {
+      const result = await window.desktopApp.startAgent()
+      if (result.ok) setStatus("Agent 服务已启动", "ok")
+      else setStatus(result.message || "启动失败，请确认已安装 Agent", "err")
+    }
+  </script>
+</body>
+</html>

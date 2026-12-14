@@ -1,0 +1,25 @@
+.network-access-toolbar { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:9px 12px; border:1px solid #dce5ef; border-radius:6px; background:#fff; }
+.network-access-toolbar label { display:flex; align-items:center; gap:7px; width:min(460px,60%); height:31px; padding:0 9px; border:1px solid #ccd7e4; border-radius:4px; color:#8a98a8; }
+.network-access-toolbar .network-access-select-all { width:auto; height:auto; padding:0; border:0; color:#67798d; font-size:9.5px; white-space:nowrap; }
+.network-access-select-all input { accent-color:#2f76d2; }
+.network-access-toolbar input { flex:1; border:0; outline:0; color:#4c5d71; background:transparent; font-size:10.5px; }
+.network-access-toolbar > span { color:#929fae; font-size:9.5px; }
+.network-access-scope { display:flex; flex:1; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:9px; color:#7d8c9d; font-size:9.5px; }
+.network-access-scope > span { display:flex; align-items:center; gap:5px; padding:5px 8px; border-radius:12px; color:#4d739d; background:#eef5fc; }
+.network-access-scope button { height:29px; padding:0 9px; border:1px solid #cbd8e6; border-radius:4px; color:#4e75a1; background:#fff; font-size:9.5px; cursor:pointer; }
+.network-access-scope em { color:#99a5b2; font-size:9px; font-style:normal; }
+.network-access-scope .network-access-delete-selected { display:flex; align-items:center; gap:4px; color:#b44e45; border-color:#e6c9c5; background:#fff8f7; }
+.network-access-delete-selected:disabled { opacity:.5; cursor:not-allowed; }
+.network-access-page { overflow:hidden; }
+.network-access-list { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-gutter:stable; border:1px solid #dce5ef; border-radius:6px; background:#fff; }
+.network-access-list::-webkit-scrollbar { width:9px; }
+.network-access-list::-webkit-scrollbar-track { background:#f5f8fc; }
+.network-access-list::-webkit-scrollbar-thumb { border:2px solid #f5f8fc; border-radius:8px; background:#b8c6d7; }
+.network-access-list article { display:grid; grid-template-columns:20px 34px minmax(300px,1fr) auto 28px; align-items:center; gap:10px; min-height:76px; padding:11px 14px; border-bottom:1px dashed #e7edf4; }
+.network-access-check input { accent-color:#2f76d2; }
+.network-access-icon { display:flex; width:32px; height:32px; align-items:center; justify-content:center; border-radius:8px; color:#3c7fc4; background:#edf5ff; }
+.network-access-main { min-width:0; }.network-access-main header { display:flex; align-items:center; gap:7px; }.network-access-main b { overflow:hidden; color:#42576e; font-size:11px; text-overflow:ellipsis; white-space:nowrap; }.network-access-main em { padding:2px 6px; border-radius:9px; color:#4e79a6; background:#eef5fc; font-size:8.5px; font-style:normal; }
+.network-access-main p { overflow:hidden; margin:5px 0; color:#7d8c9d; font-size:9.5px; text-overflow:ellipsis; white-space:nowrap; }.network-access-main small { display:flex; align-items:center; gap:4px; color:#96a3b0; font-size:9px; }
+.network-access-meta { text-align:right; }.network-access-meta span { display:block; color:#77889a; font-size:9.5px; }.network-access-meta small { display:block; margin-top:4px; color:#9da9b5; font-size:9px; }
+.network-access-delete-one { display:flex; width:26px; height:26px; align-items:center; justify-content:center; border:1px solid #ead4d1; border-radius:4px; color:#b44e45; background:#fff; cursor:pointer; }
+.network-access-notice { position:fixed; left:50%; bottom:34px; z-index:90; transform:translateX(-50%); padding:8px 13px; border:1px solid #c8d9ef; border-radius:4px; color:#3a6499; background:#fff; box-shadow:0 8px 24px rgba(31,60,103,.16); font-size:10.5px; }

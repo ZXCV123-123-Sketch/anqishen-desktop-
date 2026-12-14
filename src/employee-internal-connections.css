@@ -1,0 +1,25 @@
+.employee-internal-modal { width:min(760px,95vw); }
+.employee-internal-toolbar { display:flex; gap:8px; padding:10px 16px; border-bottom:1px solid #edf1f5; background:#fff; }
+.employee-internal-toolbar label { display:flex; height:31px; flex:1; align-items:center; gap:7px; padding:0 9px; border:1px solid #d2dde8; border-radius:5px; color:#8b9aaa; }
+.employee-internal-toolbar input { min-width:0; flex:1; border:0; outline:0; color:#52677c; background:transparent; font-size:9px; }
+.employee-internal-toolbar select { height:31px; padding:0 8px; border:1px solid #d2dde8; border-radius:5px; color:#63778a; background:#fff; font-size:8.5px; }
+.employee-internal-card { border-left-color:#6d96c9; }
+.employee-internal-card.is-web { border-left-color:#6d96c9; }
+.employee-internal-card.is-share { border-left-color:#69a77c; }
+.employee-internal-card.is-remote { border-left-color:#9973b2; }
+.employee-internal-card.is-database { border-left-color:#c38a4d; }
+.employee-internal-card.is-other { border-left-color:#7d8fa0; }
+.employee-internal-card .employee-website-card-head>span { color:#4d7fb3; }
+.employee-internal-card.is-share .employee-website-card-head>span { color:#4f8d63; background:#eef8f1; }
+.employee-internal-card.is-remote .employee-website-card-head>span { color:#805da1; background:#f5effa; }
+.employee-internal-card.is-database .employee-website-card-head>span { color:#a86d30; background:#fff5e8; }
+.employee-internal-card.is-other .employee-website-card-head>span { color:#66788a; background:#f1f4f7; }
+.employee-internal-card .employee-website-card-head em { color:#5279a2; background:#edf5fc; }
+.employee-internal-card.is-share .employee-website-card-head em { color:#468356; background:#edf8ef; }
+.employee-internal-card.is-remote .employee-website-card-head em { color:#7c5998; background:#f4eef9; }
+.employee-internal-card.is-database .employee-website-card-head em { color:#98662f; background:#fff5e8; }
+.employee-internal-card.is-other .employee-website-card-head em { color:#63768a; background:#f0f3f6; }
+.employee-internal-address { padding:0 13px 8px 54px; }
+.employee-internal-address span { display:inline-block; max-width:100%; overflow:hidden; padding:4px 8px; border-radius:4px; color:#526f8b; background:#f2f6fa; font-size:8.5px; text-overflow:ellipsis; white-space:nowrap; }
+.employee-internal-card>p { padding-bottom:9px; }
+@media(max-width:760px) { .employee-internal-toolbar { flex-wrap:wrap; }.employee-internal-toolbar label { flex-basis:100%; } }

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>安企神 · 公开演示环境</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="demo-banner">公开演示环境：仅展示模拟数据，不连接真实员工、真实 Agent 或真实数据库。</div>
+  <header class="demo-header">
+    <div class="brand"><span>安</span><div><strong>安企神 · 公开演示环境</strong><small>用于界面和功能测试</small></div></div>
+    <nav class="demo-nav" id="demo-nav">
+      <button class="is-active" data-tab="home">管理首页</button>
+      <button data-tab="employee">员工自助</button>
+      <button data-tab="salary">薪资卡片</button>
+      <button data-tab="alerts">安全告警</button>
+      <button data-tab="model">模型分析</button>
+      <button data-tab="portrait">时间画像</button>
+    </nav>
+  </header>
+  <main class="demo-main" id="demo-main"></main>
+  <footer class="demo-footer">演示数据均为虚构，不代表任何真实公司、员工或终端。</footer>
+  <script src="./app.js"></script>
+</body>
+</html>

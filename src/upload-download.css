@@ -1,0 +1,10 @@
+.upload-download-tabs { display:flex; align-items:center; gap:8px; padding:8px 10px; border:1px solid #dce5ef; border-radius:6px; background:#fff; }
+.upload-download-tabs button { display:flex; align-items:center; gap:6px; height:31px; padding:0 11px; border:1px solid #d3deea; border-radius:4px; color:#60748a; background:#fff; font-size:10px; cursor:pointer; }
+.upload-download-tabs button.is-active { color:#2f70b9; border-color:#b9d3ef; background:#edf5ff; }
+.upload-download-tabs button b { min-width:18px; padding:2px 5px; border-radius:9px; color:#708398; background:#f1f5f9; font-size:8.5px; font-weight:500; }
+.upload-download-tabs button.is-active b { color:#3171b4; background:#dcecff; }
+.upload-download-tabs > span { margin-left:auto; color:#9aa6b3; font-size:9px; }
+.upload-download-page .network-access-main em.is-download { color:#347f49; background:#eef8ef; }
+.upload-download-page .network-access-main em.is-upload { color:#3677bb; background:#edf5ff; }
+.upload-download-page .network-access-icon.is-download { color:#3d8c48; background:#eef8ef; }
+.upload-download-page .network-access-icon.is-upload { color:#3c7fc4; background:#edf5ff; }

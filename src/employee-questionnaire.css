@@ -1,0 +1,61 @@
+.employee-questionnaire-backdrop { position:fixed; z-index:1700; inset:0; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(22,39,60,.46); backdrop-filter:blur(3px); }
+.employee-questionnaire-modal { display:flex; width:min(840px,95vw); max-height:90vh; flex-direction:column; overflow:hidden; border:1px solid #d5e0eb; border-radius:10px; background:#fff; box-shadow:0 24px 80px rgba(11,29,48,.28); }
+.employee-questionnaire-modal > header { display:flex; align-items:center; justify-content:space-between; padding:14px 17px; border-bottom:1px solid #e8edf3; background:linear-gradient(135deg,#f7fbff,#fff); }
+.employee-questionnaire-modal > header > div { display:flex; align-items:center; gap:9px; }
+.employee-questionnaire-modal > header > div > span { display:flex; width:36px; height:36px; align-items:center; justify-content:center; border-radius:9px; color:#5579b7; background:#edf1ff; }
+.employee-questionnaire-modal > header strong { display:block; color:#354b62; font-size:14px; }
+.employee-questionnaire-modal > header small { display:block; margin-top:4px; color:#8d9aa8; font-size:9px; }
+.employee-questionnaire-modal > header button { display:flex; width:31px; height:31px; align-items:center; justify-content:center; border:1px solid #d3dde7; border-radius:7px; color:#718293; background:#fff; cursor:pointer; }
+.employee-questionnaire-summary { display:flex; align-items:center; gap:20px; padding:10px 17px; border-bottom:1px solid #edf1f5; background:#fbfcfe; }
+.employee-questionnaire-summary > div { display:flex; align-items:center; gap:6px; color:#8c9aa7; font-size:8.5px; }
+.employee-questionnaire-summary b { color:#4e769b; font-size:11px; }
+.employee-questionnaire-summary em { margin-left:auto; color:#7d8fa1; font-size:8px; font-style:normal; }
+.employee-questionnaire-list { display:flex; flex:1; min-height:0; flex-direction:column; gap:10px; overflow:auto; padding:14px 16px; background:#f8fafd; }
+.employee-questionnaire-state { display:flex; min-height:280px; flex-direction:column; align-items:center; justify-content:center; gap:7px; color:#94a1af; font-size:9px; }
+.employee-questionnaire-state strong { color:#64778a; font-size:11px; font-weight:500; }
+.employee-questionnaire-state.is-error strong { color:#a6534b; }
+.employee-questionnaire-state button { height:27px; padding:0 10px; border:1px solid #cbd8e4; border-radius:4px; color:#4d7ca7; background:#fff; font-size:8.5px; cursor:pointer; }
+.employee-questionnaire-card { flex:none; overflow:hidden; border:1px solid #dce5ee; border-radius:8px; background:#fff; box-shadow:0 3px 10px rgba(44,72,98,.035); }
+.employee-questionnaire-card.is-submitted { border-color:#d4e6d7; }
+.employee-questionnaire-card-head { display:flex; align-items:center; gap:9px; padding:11px 13px 8px; }
+.employee-questionnaire-card-head > span { display:flex; width:32px; height:32px; align-items:center; justify-content:center; border-radius:8px; color:#527db9; background:#edf2ff; }
+.employee-questionnaire-card.is-submitted .employee-questionnaire-card-head > span { color:#4a8d57; background:#edf8ef; }
+.employee-questionnaire-card-head > div { flex:1; min-width:0; }
+.employee-questionnaire-card-head strong { display:block; color:#40586e; font-size:11px; }
+.employee-questionnaire-card-head small { display:block; margin-top:3px; color:#99a5b1; font-size:8px; }
+.employee-questionnaire-card-head em { padding:3px 7px; border-radius:9px; color:#a17134; background:#fff4e5; font-size:7.5px; font-style:normal; }
+.employee-questionnaire-card.is-submitted .employee-questionnaire-card-head em { color:#478851; background:#edf8ef; }
+.employee-questionnaire-description { margin:0; padding:0 13px 8px 54px; color:#718294; font-size:9px; line-height:1.55; }
+.employee-questionnaire-meta { display:flex; gap:15px; padding:8px 13px 8px 54px; border-top:1px dashed #edf1f5; color:#8d9aa7; font-size:8px; }
+.employee-questionnaire-meta span { display:flex; align-items:center; gap:4px; }
+.employee-questionnaire-form { padding:3px 13px 12px 54px; }
+.employee-questionnaire-question { margin-top:10px; padding:10px; border:1px solid #e7ebf1; border-radius:6px; background:#fbfdff; }
+.employee-questionnaire-question > header { display:flex; align-items:center; gap:6px; }
+.employee-questionnaire-question > header > span { display:flex; width:21px; height:21px; flex:none; align-items:center; justify-content:center; border-radius:50%; color:#fff; background:#789bd5; font-size:7.5px; }
+.employee-questionnaire-question > header strong { color:#50657b; font-size:9.5px; font-weight:500; }
+.employee-questionnaire-question > header strong i { margin-left:3px; color:#c6574c; font-style:normal; }
+.employee-questionnaire-question > header small { margin-left:auto; color:#9ba7b3; font-size:7.5px; }
+.employee-questionnaire-options { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+.employee-questionnaire-options label { display:flex; align-items:center; gap:5px; padding:6px 8px; border:1px solid #dce4ed; border-radius:4px; color:#6e8194; background:#fff; font-size:8.5px; cursor:pointer; }
+.employee-questionnaire-options label.is-selected { border-color:#87add8; color:#416e9f; background:#f2f8ff; }
+.employee-questionnaire-options input { accent-color:#5c88c6; }
+.employee-questionnaire-question textarea { width:100%; height:55px; box-sizing:border-box; margin-top:8px; padding:7px 8px; border:1px solid #d5dfe9; border-radius:4px; outline:0; color:#50657b; background:#fff; font:9px inherit; resize:vertical; }
+.employee-questionnaire-rating { display:flex; align-items:center; gap:3px; margin-top:9px; color:#b17c31; }
+.employee-questionnaire-rating button { display:flex; padding:2px; border:0; color:#c7d1dc; background:transparent; cursor:pointer; }
+.employee-questionnaire-rating button.is-active { color:#e6a735; }
+.employee-questionnaire-rating span { margin-left:7px; color:#8e9cab; font-size:8px; }
+.employee-questionnaire-submit { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:11px; padding-top:9px; border-top:1px solid #edf1f5; }
+.employee-questionnaire-submit span { color:#8b98a5; font-size:8px; }
+.employee-questionnaire-submit button { display:flex; height:29px; align-items:center; gap:5px; padding:0 11px; border:0; border-radius:4px; color:#fff; background:#547fc0; font-size:8.5px; cursor:pointer; }
+.employee-questionnaire-submit button:disabled { opacity:.55; cursor:wait; }
+.employee-questionnaire-answer-toggle { display:flex; align-items:center; gap:4px; margin:0 13px 10px 54px; padding:5px 8px; border:1px solid #cbd9e8; border-radius:4px; color:#4b79aa; background:#f8fbff; font-size:8px; cursor:pointer; }
+.employee-questionnaire-answers { margin:0 13px 11px 54px; padding:8px 10px; border-radius:5px; background:#f8fbfe; }
+.employee-questionnaire-answers > div { display:flex; justify-content:space-between; gap:12px; padding:5px 0; border-bottom:1px dashed #e6edf3; font-size:8.5px; }
+.employee-questionnaire-answers > div:last-child { border-bottom:0; }
+.employee-questionnaire-answers span { color:#7f8f9f; }
+.employee-questionnaire-answers b { color:#50677c; font-weight:500; text-align:right; }
+.employee-questionnaire-modal > footer { display:flex; align-items:center; justify-content:space-between; padding:9px 16px; border-top:1px solid #e8edf3; background:#fff; }
+.employee-questionnaire-modal > footer span { color:#92a0ad; font-size:8px; }
+.employee-questionnaire-modal > footer button { height:28px; padding:0 13px; border:1px solid #cbd8e4; border-radius:4px; color:#55728c; background:#fff; font-size:9px; cursor:pointer; }
+.employee-questionnaire-inline-error { display:flex; align-items:center; gap:5px; margin:0 16px 8px; padding:7px 9px; border:1px solid #ebcbc7; border-radius:4px; color:#a9544b; background:#fff7f6; font-size:8.5px; }
+@media (max-width:760px) { .employee-questionnaire-backdrop { padding:10px; }.employee-questionnaire-modal { width:100%; height:92vh; }.employee-questionnaire-form { padding-left:13px; }.employee-questionnaire-meta,.employee-questionnaire-description { padding-left:54px; }.employee-questionnaire-card-head { flex-wrap:wrap; }.employee-questionnaire-card-head > div { flex-basis:calc(100% - 45px); }.employee-questionnaire-card-head em { margin-left:42px; }.employee-questionnaire-summary em { display:none; } }

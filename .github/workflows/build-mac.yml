@@ -1,0 +1,154 @@
+name: Build macOS
+
+# 手动触发 + 打 tag 时自动触发
+on:
+  workflow_dispatch:
+    inputs:
+      app:
+        description: '要构建的应用'
+        required: true
+        default: 'both'
+        type: choice
+        options:
+          - both
+          - admin
+          - employee
+      arch:
+        description: '目标架构'
+        required: true
+        default: 'both'
+        type: choice
+        options:
+          - both
+          - x64
+          - arm64
+  push:
+    tags:
+      - 'v*'
+
+concurrency:
+  group: build-mac-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    outputs:
+      targets: ${{ steps.m.outputs.targets }}
+    steps:
+      - id: m
+        run: |
+          APP="${{ github.event.inputs.app || 'both' }}"
+          ARCH="${{ github.event.inputs.arch || 'both' }}"
+          case "$APP" in
+            both) TARGETS='["admin-desktop","employee-desktop"]' ;;
+            admin) TARGETS='["admin-desktop"]' ;;
+            employee) TARGETS='["employee-desktop"]' ;;
+          esac
+          case "$ARCH" in
+            both) A='["x64","arm64"]' ;;
+            x64) A='["x64"]' ;;
+            arm64) A='["arm64"]' ;;
+          esac
+          # 组合成 matrix.include
+          echo "targets=$(jq -cn --argjson t "$TARGETS" --argjson a "$A" '
+            [$t[] as $app | $a[] as $arch | {app:$app, arch:$arch}]
+          ')" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: resolve
+    runs-on: macos-14
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.resolve.outputs.targets) }}
+    name: ${{ matrix.app }} / ${{ matrix.arch }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+
+      # ---------- 依赖 ----------
+      - name: Install root deps
+        run: npm ci --no-audit --no-fund
+
+      - name: Install app deps
+        run: npm ci --no-audit --no-fund
+        working-directory: apps/${{ matrix.app }}
+
+      # ---------- 前端构建 ----------
+      - name: Build frontend
+        run: npm run build
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
+
+      # ---------- Agent 交叉编译（macOS 双架构） ----------
+      - name: Build macOS agent (x64 + arm64)
+        run: |
+          set -euo pipefail
+          cd agent-go
+          VERSION=$(node -p "require('../package.json').version || '0.1.34'")
+          for ARCH in amd64 arm64; do
+            OUT="dist/anqishen-agent-darwin-${ARCH}-${VERSION}"
+            mkdir -p "$OUT"
+            echo "==> building darwin/${ARCH} -> $OUT"
+            GOOS=darwin GOARCH=$ARCH CGO_ENABLED=0 \
+              go build -trimpath -ldflags "-s -w" -o "$OUT/anqishen-agent" .
+            cp install-macos-agent.sh "$OUT/" 2>/dev/null || true
+            chmod +x "$OUT/anqishen-agent"
+            ( cd dist && zip -qr "anqishen-agent-darwin-${ARCH}-${VERSION}.zip" "anqishen-agent-darwin-${ARCH}-${VERSION}" )
+          done
+          ls -lh dist/ | head -30
+
+      # ---------- FFmpeg ----------
+      - name: Install ffmpeg
+        run: brew install ffmpeg || true
+
+      # ---------- 打包 ----------
+      - name: Package (unsigned, ad-hoc)
+        working-directory: apps/${{ matrix.app }}
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+          AQS_SKIP_SPARKLE_APPCAST: '1'
+          AQS_SERVER_URL: ''
+        run: |
+          set -euo pipefail
+          ARCH_FLAG="--${{ matrix.arch }}"
+          node ../../scripts/electron-build-safe.mjs --app=. --target=mac $ARCH_FLAG --unsigned
+
+      # ---------- 产物 ----------
+      - name: List artifacts
+        if: always()
+        run: |
+          echo "=== release dir ==="
+          ls -lh "apps/${{ matrix.app }}/release" 2>/dev/null || echo "(empty)"
+
+      - name: Upload dmg + zip
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.app }}-${{ matrix.arch }}
+          path: |
+            apps/${{ matrix.app }}/release/*.dmg
+            apps/${{ matrix.app }}/release/*.zip
+            apps/${{ matrix.app }}/release/latest-mac.yml
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Upload build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log-${{ matrix.app }}-${{ matrix.arch }}
+          path: |
+            apps/${{ matrix.app }}/release/**/*.log
+            ~/Library/Logs/electron-builder/**/*.log
+          if-no-files-found: ignore
+          retention-days: 7

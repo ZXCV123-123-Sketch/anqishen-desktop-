@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>安企神员工端 - 无法连接</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 40px; font-family: "Microsoft YaHei", "Segoe UI", sans-serif; color: #35506b; background: #f4f8fc; text-align: center; }
+    .icon { display:flex; width:64px; height:64px; align-items:center; justify-content:center; border-radius:18px; color:#fff; background:linear-gradient(135deg,#e08a5a,#c25a4c); font-size:30px; }
+    h1 { margin: 6px 0 0; font-size: 20px; }
+    p { margin: 0; max-width: 520px; color: #7d90a3; font-size: 13px; line-height: 1.8; }
+    .row { display: flex; gap: 10px; margin-top: 8px; }
+    button { height: 38px; padding: 0 20px; border-radius: 7px; font-size: 13px; cursor: pointer; }
+    #retry { border: 1px solid #3476c4; color: #fff; background: #3476c4; }
+    #setup { border: 1px solid #d0dae5; color: #5d7185; background: #fff; }
+    #msg { min-height: 20px; font-size: 12px; color: #a95048; }
+  </style>
+</head>
+<body>
+  <div class="icon">!</div>
+  <h1>暂时无法连接中心管理端</h1>
+  <p>请确认管理端电脑已开机、程序正在运行，并且这台电脑和管理端在同一网络。<br />也可以点“设置管理端地址”检查地址是否正确。</p>
+  <div class="row">
+    <button id="retry" type="button">重试连接</button>
+    <button id="setup" type="button">设置管理端地址</button>
+  </div>
+  <div id="msg"></div>
+  <script>
+    const msg = document.getElementById("msg")
+    document.getElementById("retry").onclick = async () => {
+      msg.textContent = "正在重试..."
+      const result = await window.employeeApp.retryConnection()
+      msg.textContent = result.ok ? "" : (result.message || "仍无法连接")
+    }
+    document.getElementById("setup").onclick = () => window.employeeApp.openSetup()
+  </script>
+</body>
+</html>

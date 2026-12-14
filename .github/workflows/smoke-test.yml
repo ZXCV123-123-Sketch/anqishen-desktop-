@@ -1,0 +1,21 @@
+name: Smoke Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  hello-ubuntu:
+    runs-on: ubuntu-latest
+    steps:
+      - name: echo
+        run: |
+          echo "ubuntu runner OK"
+          uname -a
+
+  hello-macos:
+    runs-on: macos-14
+    steps:
+      - name: echo
+        run: |
+          echo "macos runner OK"
+          sw_vers

@@ -27,8 +27,8 @@ on:
       - 'v*'
 
 concurrency:
-  group: build-mac-${{ github.ref }}
-  cancel-in-progress: true
+  group: build-mac-${{ github.run_id }}
+  cancel-in-progress: false
 
 jobs:
   resolve:
